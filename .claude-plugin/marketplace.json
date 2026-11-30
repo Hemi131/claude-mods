@@ -1,0 +1,11 @@
+{
+  "name": "claude-mods",
+  "owner": { "name": "Hemi131" },
+  "plugins": [
+    {
+      "name": "usage-band",
+      "source": "./plugins/usage-band",
+      "description": "Context fill, the 5-hour and weekly limits, and the session's estimated cost, always above the prompt"
+    }
+  ]
+}

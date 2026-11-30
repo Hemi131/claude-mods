@@ -1,0 +1,8 @@
+{
+  "name": "usage-band",
+  "version": "0.1.0",
+  "description": "Always shows context fill, the 5-hour and weekly limits, and the session's estimated cost above the prompt",
+  "author": { "name": "Hemi131" },
+  "license": "Apache-2.0",
+  "types": "./types/index.d.ts"
+}
