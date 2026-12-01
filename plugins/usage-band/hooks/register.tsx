@@ -28,13 +28,15 @@ function pad(n: number): string {
 }
 
 // A clock time never goes stale between redraws, unlike "in 2h 10m".
-function resetText(iso: string | undefined, now: number): string {
+// The weekly limit always names the day; others name it once the reset isn't today.
+function resetText(iso: string | undefined, now: number, kind?: string): string {
   if (!iso) return ''
   const at = Date.parse(iso)
   if (Number.isNaN(at)) return ''
   const d = new Date(at)
   const time = `${pad(d.getHours())}:${pad(d.getMinutes())}`
-  return at - now < 20 * 3600 * 1000 ? ` until ${time}` : ` until ${DAYS[d.getDay()]} ${time}`
+  const sameDay = d.toDateString() === new Date(now).toDateString()
+  return kind !== 'seven_day' && sameDay ? ` until ${time}` : ` until ${DAYS[d.getDay()]} ${time}`
 }
 
 // Each figure's own color; a figure near its limit turns amber, then red.
@@ -117,7 +119,7 @@ export const register: Register = on => {
         s.contextTokens !== undefined ? `${kTokens(s.contextTokens)} / ${kTokens(s.window)} tokens` : '',
       ),
       ...s.limits.map((l: Limit) =>
-        card(l.kind, LABELS[l.kind] ?? l.kind, l.percentUsed, `${l.percentUsed}%`, resetText(l.resetsAt, now).trim()),
+        card(l.kind, LABELS[l.kind] ?? l.kind, l.percentUsed, `${l.percentUsed}%`, resetText(l.resetsAt, now, l.kind).trim()),
       ),
     ]
 
